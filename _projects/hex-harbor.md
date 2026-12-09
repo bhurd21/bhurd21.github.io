@@ -2,6 +2,7 @@
 title: Hex Harbor
 description: An offline Catan clone.
 image: /assets/images/hex-harbor/board-midgame.png
+card_link: { label: App Store, url: https://apps.apple.com/app/id6822102804, icon: apple }
 date: 2026-12-08
 ---
 

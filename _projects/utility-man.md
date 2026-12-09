@@ -4,6 +4,7 @@ description: A Chrome web extension that automatically solves Immaculate Grid pu
 image: /assets/images/utility-man.png
 link: https://github.com/bhurd21/utility_man
 chrome_extension: https://chromewebstore.google.com/detail/utility-man/odpgppmidhpfpjdkoikeheciidiokomd
+card_link: { label: Chrome Store, url: https://chromewebstore.google.com/detail/utility-man/odpgppmidhpfpjdkoikeheciidiokomd, icon: chrome }
 date: 2024-01-15
 ---
 
