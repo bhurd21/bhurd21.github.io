@@ -96,9 +96,11 @@ In Hex Harbor the bots do not offer you trades, but you can offer them trades du
 
 ### 3. Better In-Game and Career Stats
 
-Tap any player mid-game to see their profile: cards, dev cards, knights, road length, buildings left, harbors, and a histogram of every dice roll so far. My favorite part is **expected production**, which compares the cards a player actually received with what their buildings should have earned on average. After a bad stretch, it tells you whether you were unlucky or just badly placed.
+Colonist gives you basic info about your current game, like how many settlements you've used or how many roads you have left to place.
 
-The last 20 finished games are saved on the device, and you can reopen any of them and replay it turn by turn. There's also an all-time view with win rate, average points, finishing place, fastest win, win streaks, and where your points come from (settlements, cities, development cards, longest road, largest army).
+I wanted to show players a lot more. During a game, you can tap a player's profile to see their expected results next to their actual results, and how the two compare.
+
+I also wanted game saves to keep the full state of the game, so past games can be reopened in a rich viewer. That includes a timeline scrubber that shows the game at any point in time.
 
 <div class="not-prose my-8 flex flex-wrap justify-center gap-4">
   <figure class="text-center">
