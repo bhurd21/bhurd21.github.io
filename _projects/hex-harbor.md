@@ -75,13 +75,13 @@ A full game at Instant speed now takes me 3 to 4 minutes.
   </figure>
 </div>
 
-Separate from speed, bots come in three difficulty levels, **Easy, Normal and Hard**, and every board is dealt from a visible **seed**, so a game you liked (or hated) can be dealt again.
+Separate from speed, bots come in three difficulty levels, **Easy, Normal and Hard**, and every board is dealt from a visible **seed**, so a game you liked can be dealt again.
 
 ### 2. Trading That Doesn't Waste Your Time
 
-On Colonist, the bots offer you trades on their turns. I almost never accepted them, and all they did was slow the game down.
+On Colonist, the bots offer you trades on their turns. I almost never accepted them, and all they did was slow the game speed down.
 
-In Hex Harbor the bots never offer you a trade, but you can offer them one. Pick what you'll give and what you want, and all three bots answer right away. Tap one that says yes to make the deal.
+In Hex Harbor the bots do not offer you trades, but you can offer them trades during your turn. Pick what you'll give and what you want, and all three bots answer right away. Tap one that says yes to make the deal.
 
 <div class="not-prose my-8 flex flex-wrap justify-center gap-4">
   <figure class="text-center">
