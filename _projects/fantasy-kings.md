@@ -3,6 +3,7 @@ title: Fantasy Kings
 description: A Rails 8 web app that combines fantasy football with no cost sports betting.
 image: /assets/images/fantasy-kings.png
 link: https://github.com/bhurd21/fantasy-kings
+demo: https://fantasy-kings.com/demo
 date: 2024-03-20
 ---
 
