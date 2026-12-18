@@ -41,10 +41,10 @@ permalink: /pages/projects/
 
         <div class="flex gap-2 mt-auto pt-1">
           <a
-            href="{{ project.url | relative_url }}"
+            href="{{ project.external_url | default: project.url | relative_url }}"
             class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-gray-700 transition-colors after:absolute after:inset-0"
           >
-            Read more
+            {% if project.external_url %}Open{% else %}Read more{% endif %}
             <svg viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </a>
           {% if project.card_link %}
