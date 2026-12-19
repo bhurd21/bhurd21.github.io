@@ -4,7 +4,7 @@ export const LESSONS = [
  title: 'The big picture', blurb: 'Why Doomsday, and the 4 steps', drill: null,
  html: `
 <p><a href="https://en.wikipedia.org/wiki/Doomsday_rule" target="_blank" rel="noopener">Doomsday</a> (John Conway) is a method for finding the weekday of any date in your head. You memorize one date per month, and everything else is small arithmetic mod 7. With practice, you can find the weekday of any date in under 10 seconds.</p>
-<h2 class="h-method">The idea</h2>
+<h2 class="h-method">The mental model</h2>
 <p>In any year, a set of easy dates (4/4, 6/6, 8/8, the last day of February, and a few more) all land on the same weekday, called the year's <b>doomsday</b>. Using the year, you can work out which weekday that is. Then count from the nearest of those dates to the one you want.</p>`
 },
 {
