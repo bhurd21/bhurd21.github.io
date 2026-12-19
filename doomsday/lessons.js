@@ -8,7 +8,7 @@ export const LESSONS = [
 <p>In any year, a set of easy dates (4/4, 6/6, 8/8, the last day of February, and a few more) all land on the same weekday, called the year's <b>doomsday</b>. Using the year, you can work out which weekday that is. Then count from the nearest of those dates to the one you want.</p>`
 },
 {
- title: 'Weekdays mod 7', blurb: 'The only math you need', drill: null,
+ title: 'Weekdays in mod 7', blurb: 'The only math you need', drill: null,
  html: `
 <table><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
 <tr><td class="n">0</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">6</td></tr></table>
