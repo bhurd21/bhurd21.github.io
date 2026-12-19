@@ -354,7 +354,7 @@ shift = 7 - (y % 7)</pre>
   <div class="sec-block"><h2>Try any date</h2>
   <div class="card" id="calc"></div></div>
 
-  <p class="cta"><a class="btn" href="#/practice">Practice</a></p>`;
+  <div class="hcta"><a class="btn" href="#/learn/0">Start lesson 1</a><a class="btn sec" href="#/practice">Practice</a></div>`;
   mountCalc();
 }
 
