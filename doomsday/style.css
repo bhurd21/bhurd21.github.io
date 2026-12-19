@@ -97,6 +97,7 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .hcta{display:flex;gap:10px;margin:16px 0 0}
 .hcta .btn{flex:1}
 .h-method{font-size:22px;margin:8px 0 12px}
+.prose .h-method{margin-top:28px}
 
 /* overview */
 .sec-block{padding:20px 0;border-top:1px solid var(--line)}
