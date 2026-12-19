@@ -243,7 +243,6 @@ function mountCalc() {
 function renderLearn(i) {
   if (i == null || isNaN(i)) {
     app.innerHTML = `<h1>Learn</h1>
-    <p class="lead">The Doomsday rule gets the weekday of any date from a few memorized facts and some arithmetic mod 7. Six lessons, meant to be read in order. Each one explains why its step works.</p>
     <ol class="toc">${LESSONS.map((l, k) => `<li><a href="#/learn/${k}"><span class="num">${k + 1}</span><span>${l.title}</span></a></li>`).join('')}</ol>`;
     return;
   }
