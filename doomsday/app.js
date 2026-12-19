@@ -124,9 +124,10 @@ function runPractice(id) {
   app.innerHTML = `<div class="dtop">${back('#/practice', 'Modes')}<span class="mode">${def.title}</span><span class="sc" id="sc"></span></div>
   <div class="stage">
     <div class="qdate" id="q"></div>
+    <div class="timer" id="tm">0.0s</div>
   </div>
   <div class="hints" id="hint" hidden></div>
-  <div class="donut" id="in">${donutSVG()}<button class="dc" id="nx" disabled><span id="tm">0.0s</span><span class="nxl">Next</span></button></div>
+  <div class="donut" id="in">${donutSVG()}<button class="dc" id="nx" disabled>Next</button></div>
   <div class="res" id="fb"></div>
   <div id="ex"></div>`;
   bindDonut($('#in'), answer);
@@ -271,13 +272,11 @@ function renderOverview() {
   ];
   app.innerHTML = `<section class="hero">
   <h1>Name the weekday of any date, in your head.</h1>
-  <p class="lead">The Doomsday rule turns a date into a weekday using a few memorized anchors and some addition. With practice it takes a few seconds.</p>
-  <div class="hook" id="hook"></div>
+  <p class="lead">The Doomsday rule turns any date into a weekday using a few memorized facts and mental math addition.</p>
   <div class="hcta"><a class="btn" href="#/learn/0">Start lesson 1</a><a class="btn sec" href="#/practice">Practice</a></div>
-  <p class="dim small origin">John Conway devised the method in 1973. He could usually answer in under two seconds, and had his computer quiz him with random dates each time he logged in.</p>
   </section>
 
-  <h1 class="h-method">How it works</h1>
+  <h2 class="h-method">How it works</h2>
 
   <div class="sec-block">
   <p>Think of the days of the week as numbers mod 7: Sunday is 0, Monday is 1, and so on up to Saturday, 6.</p>
@@ -357,30 +356,6 @@ shift = 7 - (y % 7)</pre>
 
   <p class="cta"><a class="btn" href="#/practice">Practice</a></p>`;
   mountCalc();
-  mountHook();
-}
-
-const HOOK_DATES = [
-  ['the Moon landing', 1969, 7, 20], ['the fall of the Berlin Wall', 1989, 11, 9], ['the first Wright Flyer flight', 1903, 12, 17],
-  ['D-Day', 1944, 6, 6], ['the sinking of the Titanic', 1912, 4, 15], ['the adoption of the Declaration of Independence', 1776, 7, 4],
-  ['Y2K', 2000, 1, 1], ['the first iPhone release', 2007, 6, 29],
-];
-let hookIdx = rnd(0, HOOK_DATES.length - 1);
-function mountHook() {
-  const box = $('#hook'); if (!box) return;
-  const [what, y, m, d] = HOOK_DATES[hookIdx], q = solve(y, m, d);
-  box.innerHTML = `<div class="hq"><span class="dim small">What day of the week was ${what}?</span><b>${fmtDate(q)}</b></div>
-    <div class="donut sm" id="hd">${donutSVG()}<div class="dc hc" id="hc">?</div></div>
-    <div class="hres" id="hr"></div>`;
-  bindDonut($('#hd'), (v) => {
-    const a = mod7(q.diff), t = a + q.doomsday, ok = v === q.weekday;
-    markDonut($('#hd'), q.weekday, v);
-    $('#hc').textContent = DAY_SHORT[q.weekday];
-    $('#hr').innerHTML = `<span class="msg ${ok ? 'ok' : 'bad'}">${ok ? 'Correct' : `It was ${DAY_NAMES[q.weekday]}`}</span>
-      <span class="hm">Date value ${a} + year value ${q.doomsday} = ${t}${t > 6 ? ` → ${q.weekday}` : ''} → ${DAY_NAMES[q.weekday]}</span>
-      <button class="link" id="ha">Try another</button>`;
-    $('#ha').onclick = () => { hookIdx = (hookIdx + 1) % HOOK_DATES.length; mountHook(); };
-  });
 }
 
 function renderStats() {

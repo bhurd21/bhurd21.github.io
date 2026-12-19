@@ -94,20 +94,9 @@ input:focus,select:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .hero{padding:8px 0 28px}
 .hero h1{font-size:clamp(30px,8.5vw,40px);line-height:1.1;letter-spacing:-.035em;margin:8px 0 12px}
 .hero .lead{font-size:17px;margin-bottom:20px}
-.hook{--slice:var(--bg);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;text-align:center}
-.hq{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
-.hq b{font-size:22px;letter-spacing:-.02em}
-.donut.sm{width:min(100%,280px)}
-.dc.hc{display:flex;color:var(--faint);font-size:28px;font-weight:650;letter-spacing:-.02em;pointer-events:none}
-.donut.locked .dc.hc{color:var(--ink)}
-.hres{min-height:40px;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px}
-.hres .msg{font-weight:650}
-.hres .msg.ok{color:var(--ok)}.hres .msg.bad{color:var(--bad)}
-.hres .hm{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
 .hcta{display:flex;gap:10px;margin:16px 0 0}
 .hcta .btn{flex:1}
-.origin{margin:16px 0 0}
-.h-method{padding-top:28px;border-top:1px solid var(--line);margin-bottom:16px}
+.h-method{font-size:22px;margin:8px 0 12px}
 
 /* overview */
 .sec-block{padding:20px 0;border-top:1px solid var(--line)}
@@ -194,10 +183,8 @@ main.session{display:flex;flex-direction:column;min-height:calc(100dvh - 55px - 
 .donut.locked .sl{cursor:default}
 .dc{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border-radius:50%;min-height:0;padding:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-variant-numeric:tabular-nums}
-.dc:disabled{background:transparent;border-color:transparent;color:var(--dim);font-weight:500;font-size:17px}
-.dc:disabled .nxl{display:none}
-.dc:not(:disabled) #tm{font-size:13px;font-weight:500;opacity:.7}
-.dc .nxl{font-size:clamp(17px,5vw,20px)}
+.dc{font-size:clamp(17px,5vw,20px)}
+.dc:disabled{visibility:hidden}
 .dc:focus{outline:none}
 .dc:active:not(:disabled){transform:translate(-50%,-50%) scale(.97)}
 .res{display:flex;align-items:center;justify-content:center;gap:12px;min-height:40px;margin-top:8px;text-align:center}
