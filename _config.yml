@@ -29,6 +29,7 @@ exclude:
   - .gitignore
   - README.md
   - vendor/
+  - doomsday/test.mjs
 
 # Defaults
 defaults:
