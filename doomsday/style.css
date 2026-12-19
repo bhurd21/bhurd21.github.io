@@ -156,14 +156,33 @@ main.session{display:flex;flex-direction:column;min-height:calc(100dvh - 55px - 
 .qdate.gone span{visibility:hidden}
 .qdate.gone::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:4px;margin-left:-32px;border-radius:2px;background:var(--line)}
 .timer{text-align:center;color:var(--dim);font-variant-numeric:tabular-nums;font-size:16px;margin-top:12px}
-.days{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1fr;gap:8px;height:clamp(200px,40dvh,340px)}
-.days button{grid-column:span 3;height:100%;min-height:88px;padding:0;font-size:clamp(20px,6vw,26px);font-weight:650;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom-width:3px;border-radius:14px}
-.days button:nth-child(n+5){grid-column:span 4}
-.days button:active:not(:disabled){transform:translateY(1px);background:var(--sunk)}
-.days button.right,.hrow button.right{background:var(--ok);border-color:var(--ok);color:#fff}
-.days button.wrong,.hrow button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
-.res{display:flex;align-items:center;gap:12px;min-height:56px;margin-top:12px}
-.res .msg{flex:1;font-weight:650;font-size:18px;font-variant-numeric:tabular-nums}
+.hrow button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.hrow button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+
+/* donut weekday input */
+.donut{position:relative;width:min(100%,400px,50dvh);aspect-ratio:1;margin:0 auto}
+.donut svg{display:block;width:100%;height:100%;overflow:visible;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.donut .sl{cursor:pointer;outline:none}
+.donut .sl path{fill:var(--surface);stroke:var(--line);stroke-width:1;stroke-linejoin:round;transition:fill .12s}
+.donut .sl text{text-anchor:middle;dominant-baseline:middle;fill:var(--ink);font-size:16px;font-weight:650;letter-spacing:-.01em;pointer-events:none}
+.donut .sl text.dn{font-family:var(--mono);font-size:10.5px;font-weight:500;fill:var(--faint)}
+.donut:not(.locked) .sl:active path{fill:var(--sunk)}
+@media (hover:hover){.donut:not(.locked) .sl:hover path{fill:var(--sunk)}}
+.donut .sl.right path{fill:var(--ok);stroke:var(--ok)}
+.donut .sl.right text{fill:#fff}
+.donut .sl.wrong path{fill:var(--bad-bg);stroke:var(--bad)}
+.donut .sl.wrong text{fill:var(--bad)}
+.donut.locked .sl{cursor:default}
+.dc{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border-radius:50%;min-height:0;padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-variant-numeric:tabular-nums}
+.dc:disabled{background:transparent;border-color:transparent;color:var(--dim);font-weight:500;font-size:17px}
+.dc:disabled .nxl{display:none}
+.dc:not(:disabled) #tm{font-size:13px;font-weight:500;opacity:.7}
+.dc .nxl{font-size:clamp(17px,5vw,20px)}
+.dc:focus{outline:none}
+.dc:active:not(:disabled){transform:translate(-50%,-50%) scale(.97)}
+.res{display:flex;align-items:center;justify-content:center;gap:12px;min-height:40px;margin-top:8px;text-align:center}
+.res .msg{font-weight:650;font-size:18px;font-variant-numeric:tabular-nums}
 .res .msg.ok{color:var(--ok)}
 .res .msg.bad{color:var(--bad)}
 .res button{min-width:140px;min-height:56px;font-size:18px;border-radius:12px}
@@ -205,8 +224,11 @@ main.session{display:flex;flex-direction:column;min-height:calc(100dvh - 55px - 
 .rmsg{margin:8px 0 0;color:var(--bad);font-size:14px}
 .rmsg:empty{display:none}
 main.easy .stage{flex:none;min-height:0;padding:8px 0 16px}
-main.easy .days{height:auto}
-main.easy .days button{min-height:68px}
+main.easy .donut{width:min(100%,340px,36dvh)}
+main.easy .qdate .md,main.easy .qdate .yr{font-size:clamp(32px,10vw,48px)}
+main.easy .hints{margin-bottom:8px}
+main.easy .hint{padding:8px 12px 10px}
+main.easy .hrow button{min-height:36px}
 
 /* calculator output */
 .cpart{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}

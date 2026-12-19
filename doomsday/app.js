@@ -38,6 +38,31 @@ function explainFull(s) {
 }
 const fmtDate = (s) => `${MONTH_NAMES[s.m - 1]} ${s.d}, ${s.y}`;
 
+// ---------- donut weekday input: Sunday at 12 o'clock, clockwise ----------
+function donutSVG() {
+  const R = 98, r = 50, g = 2.5, mid = (R + r) / 2, step = (2 * Math.PI) / 7;
+  const pt = (a, rad) => `${(Math.sin(a) * rad).toFixed(2)} ${(-Math.cos(a) * rad).toFixed(2)}`;
+  return `<svg viewBox="-100 -100 200 200">${DAY_SHORT.map((n, i) => {
+    // constant-width gap between slices: shift each edge sideways by g
+    const a0 = (i - 0.5) * step, a1 = (i + 0.5) * step, [x, y] = pt(i * step, mid).split(' ');
+    const go = Math.asin(g / R), gi = Math.asin(g / r);
+    return `<g class="sl" data-v="${i}" role="button" aria-label="${DAY_NAMES[i]}">
+      <path d="M${pt(a0 + go, R)} A${R} ${R} 0 0 1 ${pt(a1 - go, R)} L${pt(a1 - gi, r)} A${r} ${r} 0 0 0 ${pt(a0 + gi, r)}Z"/>
+      <text x="${x}" y="${+y - 3}">${n}</text><text class="dn" x="${x}" y="${+y + 12}">${i}</text></g>`;
+  }).join('')}</svg>`;
+}
+function bindDonut(el, onPick) {
+  el.querySelectorAll('.sl').forEach((g) => g.addEventListener('click', () => { if (!el.classList.contains('locked')) onPick(+g.dataset.v); }));
+}
+function markDonut(el, right, picked) {
+  el.classList.add('locked');
+  el.querySelectorAll('.sl').forEach((g) => { const i = +g.dataset.v; g.classList.toggle('right', i === right); g.classList.toggle('wrong', i === picked && i !== right); });
+}
+function resetDonut(el) {
+  el.classList.remove('locked');
+  el.querySelectorAll('.sl').forEach((g) => g.classList.remove('right', 'wrong'));
+}
+
 // ---------- practice (full date only, three modes) ----------
 const DEFAULT_RANGE = [1900, 2099];
 const MIN_YEAR = 1583, MAX_YEAR = 9999;
@@ -99,13 +124,13 @@ function runPractice(id) {
   app.innerHTML = `<div class="dtop">${back('#/practice', 'Modes')}<span class="mode">${def.title}</span><span class="sc" id="sc"></span></div>
   <div class="stage">
     <div class="qdate" id="q"></div>
-    <div class="timer" id="tm">0.0s</div>
   </div>
   <div class="hints" id="hint" hidden></div>
-  <div class="days" id="in">${DAY_SHORT.map((n, i) => `<button data-v="${i}">${n}</button>`).join('')}</div>
+  <div class="donut" id="in">${donutSVG()}<button class="dc" id="nx" disabled><span id="tm">0.0s</span><span class="nxl">Next</span></button></div>
   <div class="res" id="fb"></div>
   <div id="ex"></div>`;
-  $('#in').querySelectorAll('button').forEach((b) => (b.onclick = () => answer(+b.dataset.v)));
+  bindDonut($('#in'), answer);
+  $('#nx').onclick = next;
 
   const updateSess = () => {
     const parts = sess.n ? [`${sess.ok}/${sess.n}`] : [];
@@ -152,7 +177,8 @@ function runPractice(id) {
     qe.innerHTML = `<span class="md">${MONTH_NAMES[q.m - 1]} ${q.d}</span><span class="yr">${q.y}</span>`;
     $('#fb').innerHTML = ''; $('#ex').innerHTML = '';
     $('#hint').innerHTML = ''; $('#hint').hidden = true;
-    $('#in').querySelectorAll('button').forEach((b) => (b.className = ''));
+    resetDonut($('#in'));
+    $('#nx').disabled = true;
     if (id === 'easy') buildHints();
     if (id === 'hard') hideT = setTimeout(() => { const el = $('#q'); if (el) el.classList.add('gone'); }, 2000);
     t0 = performance.now(); clearInterval(tick);
@@ -168,17 +194,17 @@ function runPractice(id) {
     record(id, ok, ms);
     clearTimeout(hideT); $('#q').classList.remove('gone');
     $('#tm').textContent = (ms / 1000).toFixed(1) + 's';
-    $('#in').querySelectorAll('button').forEach((b) => { const i = +b.dataset.v; if (i === q.weekday) b.classList.add('right'); else if (i === v) b.classList.add('wrong'); });
-    $('#fb').innerHTML = `<span class="msg ${ok ? 'ok' : 'bad'}">${ok ? 'Correct' : `It was ${DAY_NAMES[q.weekday]}`}</span><button id="nx">Next</button>`;
+    markDonut($('#in'), q.weekday, v);
+    $('#fb').innerHTML = `<span class="msg ${ok ? 'ok' : 'bad'}">${ok ? 'Correct' : `It was ${DAY_NAMES[q.weekday]}`}</span>`;
     $('#ex').innerHTML = `<details class="how" ${ok ? '' : 'open'}><summary>Steps for ${fmtDate(q)}</summary><ol class="steps">${explainFull(q)}</ol></details>`;
-    $('#nx').onclick = next;
+    $('#nx').disabled = false;
     $('#nx').focus({ preventScroll: true });
     updateSess();
   }
   const keyHandler = (e) => {
     if (!$('#q')) return document.removeEventListener('keydown', keyHandler);
     if (!locked && /^[0-6]$/.test(e.key)) answer(+e.key);
-    else if (e.key === 'Enter' && locked && $('#nx')) { e.preventDefault(); next(); }
+    else if (e.key === 'Enter' && locked) { e.preventDefault(); next(); }
   };
   document.addEventListener('keydown', keyHandler);
   next();
