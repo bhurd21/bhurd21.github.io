@@ -3,18 +3,8 @@ export const LESSONS = [
 {
  title: 'The big picture', blurb: 'Why Doomsday, and the 4 steps', drill: null,
  html: `
-<p>Doomsday (John Conway) is a method for finding the weekday of any date in your head. You memorize one date per month, and everything else is small arithmetic mod 7. Practiced people do a date in 2 to 5 seconds.</p>
-<p>The idea: in any year, a set of easy dates (4/4, 6/6, 8/8, the last day of February, and a few more) all land on the same weekday. That weekday is the year's <b>doomsday</b>. Count from the nearest of those dates to the one you want, then add the year's doomsday.</p>
-<ol>
-<li><b>Month doomsday date</b>: a date in your month that falls on the year's doomsday weekday.</li>
-<li><b>Count</b> from that date to your date, mod 7. This is the date offset.</li>
-<li><b>Century anchor</b>: a weekday for the century.</li>
-<li><b>Year shift</b>: from the last 2 digits.</li>
-</ol>
-<div class="eq">weekday = (date − month doomsday date) + year doomsday
-year doomsday = century anchor + year shift</div>
-<p>Steps 1 and 3 are short tables you memorize. Step 2 is counting. Step 4 is a quick calculation.</p>
-<p>Doing the offset first means that for years you already know (like the current one), steps 3 and 4 go away: offset + the year's doomsday is the answer.</p>`
+<p><a href="https://en.wikipedia.org/wiki/Doomsday_rule" target="_blank" rel="noopener">Doomsday</a> (John Conway) is a method for finding the weekday of any date in your head. You memorize one date per month, and everything else is small arithmetic mod 7. Practiced people do a date in 2 to 5 seconds.</p>
+<p>The idea: in any year, a set of easy dates (4/4, 6/6, 8/8, the last day of February, and a few more) all land on the same weekday. That weekday is the year's <b>doomsday</b>. Count from the nearest of those dates to the one you want, then add the year's doomsday.</p>`
 },
 {
  title: 'Weekdays mod 7', blurb: 'The only math you need', drill: null,
