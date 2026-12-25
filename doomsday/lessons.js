@@ -1,14 +1,14 @@
-// Lesson content. Each lesson: title, blurb, html, and an optional drill to practice.
+// Lesson content. Each lesson: title, html, and an optional drill to practice.
 export const LESSONS = [
 {
- title: 'The big picture', blurb: 'Why Doomsday, and the 4 steps', drill: null,
+ title: 'The big picture', drill: null,
  html: `
 <p><a href="https://en.wikipedia.org/wiki/Doomsday_rule" target="_blank" rel="noopener">Doomsday</a> (John Conway) is a method for finding the weekday of any date in your head. You memorize one date per month, and everything else is small arithmetic mod 7. With practice, you can find the weekday of any date in under 10 seconds.</p>
 <h2 class="h-method">The mental model</h2>
 <p>In any year, a set of easy dates (4/4, 6/6, 8/8, the last day of February, and a few more) all land on the same weekday, called the year's <b>doomsday</b>. Using the year, you can work out which weekday that is. Then count from the nearest of those dates to the one you want.</p>`
 },
 {
- title: 'Weekdays in mod 7', blurb: 'The only math you need', drill: null,
+ title: 'Weekdays in mod 7', drill: null,
  html: `
 <table><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
 <tr><td class="n">0</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n">6</td></tr></table>
@@ -18,7 +18,7 @@ export const LESSONS = [
 <p>A normal year is 365 days = 52 weeks + 1 day, so a given date moves forward one weekday each year. A leap year is 366 = 52 weeks + 2, so it moves two. The year shift step comes from this.</p>`
 },
 {
- title: 'Month doomsdays', blurb: 'Memorize 12 dates', drill: null,
+ title: 'Month doomsdays', drill: null,
  html: `
 <p>In any year, these dates all fall on the <b>same weekday</b>, called the year's doomsday.</p>
 <table>
@@ -46,7 +46,7 @@ Jul 11 → Nov 7  = 119 days
 Mar 14 → Apr 4  = 21 days</div>`
 },
 {
- title: 'Century anchors', blurb: 'Tue · Sun · Fri · Wed', drill: null,
+ title: 'Century anchors', drill: null,
  html: `
 <table>
 <tr><th>1600s</th><th>1700s</th><th>1800s</th><th>1900s</th><th>2000s</th><th>2100s</th><th>2200s</th><th>2300s</th></tr>
@@ -59,7 +59,7 @@ Mar 14 → Apr 4  = 21 days</div>`
 <div class="tip">Learn 1900s (Wed) and 2000s (Tue) first. Going back from 2000: Tue, Wed, Fri, Sun.</div>`
 },
 {
- title: 'The year shift', blurb: 'Odd + 11', drill: null,
+ title: 'The year shift', drill: null,
  html: `
 <p>The shift is how many weekdays the doomsday has moved since the century's 00 year. 1900's doomsday is Wednesday; by 1987 it has moved 3 days, to Saturday.</p>
 <p>Take the last two digits of the year, <code>yy</code>.</p>
@@ -91,7 +91,7 @@ Mar 14 → Apr 4  = 21 days</div>`
 <p>Each year moves the doomsday forward 1 weekday, plus 1 extra per leap year passed, so the shift is yy + ⌊yy/4⌋ mod 7. The odd+11 steps are a rearrangement of that sum. Halving works mod 7 once the number is even, and +11 (= 7 + 4) makes an odd number even while adding the correction for the leftover years. Both give the same answer for all 100 values of yy.</p>`
 },
 {
- title: 'Put it together', blurb: 'Worked examples + calculator', drill: 'full', calc: true,
+ title: 'Put it together', drill: 'full', calc: true,
  html: `
 <h2>April 6, 1830</h2>
 <div class="card worked" data-date="1830-4-6"></div>

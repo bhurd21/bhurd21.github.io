@@ -29,7 +29,7 @@ function explainYear(s) {
 }
 const leapNote = (s) => (s.m < 3 ? (s.leap ? ' (leap year)' : ' (non-leap)') : '');
 function explainOffset(s) {
-  return `<li>${MONTH_NAMES[s.m - 1]}'s doomsday${leapNote(s)}: the <b>${s.mdd}th</b></li>
+  return `<li>${MONTH_NAMES[s.m - 1]}'s doomsday${leapNote(s)}: the <b>${s.mdd}${s.mdd === 3 ? 'rd' : 'th'}</b></li>
 <li>${s.d} − ${s.mdd} = ${s.diff} → mod 7 = <b>${mod7(s.diff)}</b></li>`;
 }
 function explainFull(s) {
@@ -114,6 +114,9 @@ function renderPracticeMenu() {
   $('#rdef').onclick = () => { $('#rlo').value = DEFAULT_RANGE[0]; $('#rhi').value = DEFAULT_RANGE[1]; save(); };
   save();
 }
+
+// Stops the running session's timers and key handler; route() calls it before every page change.
+let endSession = () => {};
 
 function runPractice(id) {
   const def = MODES[id];
@@ -203,11 +206,16 @@ function runPractice(id) {
     updateSess();
   }
   const keyHandler = (e) => {
-    if (!$('#q')) return document.removeEventListener('keydown', keyHandler);
     if (!locked && /^[0-6]$/.test(e.key)) answer(+e.key);
     else if (e.key === 'Enter' && locked) { e.preventDefault(); next(); }
   };
   document.addEventListener('keydown', keyHandler);
+  endSession = () => {
+    clearInterval(tick);
+    clearTimeout(hideT);
+    document.removeEventListener('keydown', keyHandler);
+    endSession = () => {};
+  };
   next();
 }
 
@@ -372,6 +380,7 @@ function renderStats() {
 }
 
 function route() {
+  endSession();
   let [, page = 'overview', arg] = location.hash.split('/');
   if (!page) page = 'overview';
   const cur = page === 'cheat' ? 'overview' : page === 'drill' ? 'practice' : page;

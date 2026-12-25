@@ -181,15 +181,20 @@ title: Home
         >code that contributes to winning decisions.
       </figcaption>
       <div class="rounded-xl overflow-hidden shadow-lg bg-gray-100">
-        <img
-          id="home-gif"
-          src="{{ '/assets/images/cj-abrams-safe-at-home.gif' | relative_url }}"
-          data-gif-src="{{ '/assets/images/cj-abrams-safe-at-home.gif' | relative_url }}"
-          alt="CJ Abrams sliding into home plate, called safe by the umpire"
+        <video
+          src="{{ '/assets/images/cj-abrams-safe-at-home.mp4' | relative_url }}"
+          poster="{{ '/assets/images/cj-abrams-safe-at-home.jpg' | relative_url }}"
+          aria-label="CJ Abrams sliding into home plate, called safe by the umpire"
           class="w-full h-auto cursor-pointer"
-          onclick="toggleGif(this)"
-          title="Click to stop the GIF"
-        />
+          width="480"
+          height="270"
+          onclick="this.paused ? this.play() : this.pause()"
+          title="Click to play or pause"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
       </div>
     </figure>
   </section>
@@ -277,23 +282,5 @@ title: Home
     setTimeout(() => {
       button.innerHTML = originalSvg;
     }, 1500);
-  }
-
-  function toggleGif(img) {
-    if (img.dataset.paused === "true") {
-      // Resume: reload the GIF (restarts from the first frame).
-      img.src = img.dataset.gifSrc;
-      img.dataset.paused = "false";
-      img.title = "Click to stop the GIF";
-      return;
-    }
-    // Pause: snapshot the current frame onto a canvas and display that.
-    const canvas = document.createElement("canvas");
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-    canvas.getContext("2d").drawImage(img, 0, 0);
-    img.src = canvas.toDataURL("image/png");
-    img.dataset.paused = "true";
-    img.title = "Click to play the GIF";
   }
 </script>

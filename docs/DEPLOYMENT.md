@@ -60,5 +60,3 @@ JEKYLL_ENV=production bundle exec jekyll build   # mirror the production build
 | `assets/`                 | Static assets (CSS, images, PDFs)            |
 | `tailwind.config.js`, `postcss.config.js` | Tailwind/PostCSS build config |
 | `_site/`                  | Build output (gitignored, do not edit)       |
-</content>
-</invoke>

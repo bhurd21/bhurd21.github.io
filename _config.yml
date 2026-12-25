@@ -30,6 +30,8 @@ exclude:
   - README.md
   - vendor/
   - doomsday/test.mjs
+  - docs/
+  - scripts/
 
 # Defaults
 defaults:

@@ -36,6 +36,9 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Test Doomsday math
+        run: node doomsday/test.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
